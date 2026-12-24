@@ -46,7 +46,7 @@ export default function App() {
     setDashboard(d)
     fetch('/api/adapters').then(r=>r.json()).then(setAdapters).catch(()=>setAdapters([]))
     const id=projectId||d.projects[0]?.id
-    if(id){setProjectId(id);const [s,o,p,e]=await Promise.all([
+    if(id){setProjectId(id);const [s,o,p,e,j]=await Promise.all([
       fetch(`/api/projects/${id}/sources`).then(r=>r.json()),
       fetch(`/api/projects/${id}/observations`).then(r=>r.json()),
       fetch(`/api/principles?project_id=${id}`).then(r=>r.json()),
