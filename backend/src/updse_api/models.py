@@ -63,3 +63,12 @@ class EvidenceCreate(BaseModel):
     observation_id: str
     relationship: str = Field(pattern="^(supports|contradicts|contextualizes)$")
     rationale: str = Field(min_length=5, max_length=3000)
+
+
+class LocalFileMetadataCreate(BaseModel):
+    file_name: str = Field(min_length=1, max_length=500)
+    media_type: str = Field(min_length=2, max_length=160)
+    byte_size: int = Field(ge=0, le=2_000_000_000)
+    sha256: str = Field(pattern="^[a-fA-F0-9]{64}$")
+    license_or_access_basis: str = Field(min_length=3, max_length=1000)
+    rights_status: str = "to_be_verified"
