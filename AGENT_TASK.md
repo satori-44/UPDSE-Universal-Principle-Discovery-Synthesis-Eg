@@ -6,7 +6,7 @@ You are the lead engineer responsible for continuing UPDSE as a modular research
 
 Phase 1 provides a FastAPI + SQLite API and React/TypeScript dashboard for research projects, source references, observations, candidate principles and evidence links. First audit the repository and run tests.
 
-## Next milestone: Phase 2 ingestion foundation
+## Current Phase 2 baseline\n\nThe adapter registry exposes a local metadata-only adapter. Browser-side SHA-256 metadata registration creates a source record and completed ingestion-job record; duplicate checksums are rejected. File bytes are not uploaded or analyzed. Remote search and LLM adapters remain disabled.\n\n## Next milestone: local processing foundation
 
 1. Define a typed SourceAdapter contract: capabilities, modality, rights/access requirements, privacy profile, configuration schema, health check and contract tests.
 2. Implement local-file metadata/import first. Store file metadata, checksums, provenance and authorized derived data; do not archive protected works.
