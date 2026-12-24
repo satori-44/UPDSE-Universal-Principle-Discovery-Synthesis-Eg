@@ -14,7 +14,7 @@
 - [x] Project-level integrity checks.
 - [x] Dashboard forms and record views.
 - [x] Backend tests: 4 passed locally.
-- [ ] Frontend production build and Docker end-to-end validation.
+- [x] Frontend production build verified in GitHub Actions.\n- [ ] Docker end-to-end validation.
 
 ## Phase 2 — Ingestion foundation
 - Typed adapter contracts and capability registry.
