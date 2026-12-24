@@ -7,7 +7,9 @@ type Observation = {id:string;claim:string;confidence:number}
 type Principle = {id:string;title:string;statement:string;status:string;confidence:number}
 type Evidence = {id:string;relationship:string;rationale:string;principle_id:string;observation_id:string}
 type Stage = {id:number;name:string;description:string;status:string;progress:number}
-type Dashboard = {projects:Project[];sources_count:number;observations_count:number;principles_count:number;experiments_count:number;stages:Stage[]}\ntype IngestionJob = {id:string;file_name:string;media_type:string;byte_size:number;status:string;message:string;sha256:string}\ntype Adapter = {id:string;name:string;status:string;privacy:string}
+type Dashboard = {projects:Project[];sources_count:number;observations_count:number;principles_count:number;experiments_count:number;stages:Stage[]}
+type IngestionJob = {id:string;file_name:string;media_type:string;byte_size:number;status:string;message:string;sha256:string}
+type Adapter = {id:string;name:string;status:string;privacy:string}
 
 export default function App() {
   const [dashboard,setDashboard]=useState<Dashboard|null>(null)
@@ -33,7 +35,11 @@ export default function App() {
   const [evidencePrinciple,setEvidencePrinciple]=useState('')
   const [evidenceObservation,setEvidenceObservation]=useState('')
   const [relationship,setRelationship]=useState('supports')
-  const [rationale,setRationale]=useState('')\n  const [selectedFile,setSelectedFile]=useState<File|null>(null)\n  const [fileBasis,setFileBasis]=useState('User-provided file; confirm rights before analysis')\n  const [jobs,setJobs]=useState<IngestionJob[]>([])\n  const [adapters,setAdapters]=useState<Adapter[]>([])
+  const [rationale,setRationale]=useState('')
+  const [selectedFile,setSelectedFile]=useState<File|null>(null)
+  const [fileBasis,setFileBasis]=useState('User-provided file; confirm rights before analysis')
+  const [jobs,setJobs]=useState<IngestionJob[]>([])
+  const [adapters,setAdapters]=useState<Adapter[]>([])
 
   async function refresh() {
     const d=await fetch('/api/dashboard').then(r=>{if(!r.ok)throw Error('API unavailable');return r.json()})
