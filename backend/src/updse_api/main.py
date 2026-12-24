@@ -9,7 +9,14 @@ from uuid import uuid4
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from .models import EvidenceCreate, LocalFileMetadataCreate, ObservationCreate, PrincipleCreate, ResearchProjectCreate, SourceCreate
+from .models import (
+    EvidenceCreate,
+    LocalFileMetadataCreate,
+    ObservationCreate,
+    PrincipleCreate,
+    ResearchProjectCreate,
+    SourceCreate,
+)
 from .sample_data import STAGES
 
 DB_PATH = Path(os.getenv("UPDSE_DB_PATH", "data/updse.db"))
@@ -151,7 +158,7 @@ def get_project(project_id: str):
 def create_source(project_id: str, payload: SourceCreate):
     require_project(project_id)
     data, source_id = payload.model_dump(mode="json"), str(uuid4())
-    retrieved = datetime.now(timezone.utc).isoformat()
+    retrieved = datetime.now(UTC).isoformat()
     with db() as conn:
         conn.execute("INSERT INTO sources VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                      (source_id, project_id, data["title"], data["source_type"], data["url"],
@@ -172,7 +179,7 @@ def list_sources(project_id: str):
 def create_observation(project_id: str, payload: ObservationCreate):
     require_project(project_id)
     data, observation_id = payload.model_dump(), str(uuid4())
-    created = datetime.now(timezone.utc).isoformat()
+    created = datetime.now(UTC).isoformat()
     with db() as conn:
         if data["source_id"] and not conn.execute(
             "SELECT 1 FROM sources WHERE id=? AND project_id=?", (data["source_id"], project_id)
@@ -215,7 +222,7 @@ def list_principles(project_id: str | None = None):
 def create_principle(project_id: str, payload: PrincipleCreate):
     require_project(project_id)
     data, principle_id = payload.model_dump(), str(uuid4())
-    created = datetime.now(timezone.utc).isoformat()
+    created = datetime.now(UTC).isoformat()
     with db() as conn:
         conn.execute("INSERT INTO principles VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                      (principle_id, project_id, data["title"], data["statement"], data["mechanism"],
@@ -229,7 +236,7 @@ def create_principle(project_id: str, payload: PrincipleCreate):
 @app.post("/api/projects/{project_id}/principles/{principle_id}/evidence", status_code=201)
 def create_evidence(project_id: str, principle_id: str, payload: EvidenceCreate):
     require_project(project_id)
-    evidence_id, created = str(uuid4()), datetime.now(timezone.utc).isoformat()
+    evidence_id, created = str(uuid4()), datetime.now(UTC).isoformat()
     with db() as conn:
         if not conn.execute("SELECT 1 FROM principles WHERE id=? AND project_id=?",
                              (principle_id, project_id)).fetchone():
@@ -275,7 +282,7 @@ def list_adapters():
 def create_ingestion_job(project_id: str, payload: LocalFileMetadataCreate):
     require_project(project_id)
     data = payload.model_dump()
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     job_id, source_id = str(uuid4()), str(uuid4())
     with db() as conn:
         duplicate = conn.execute(
