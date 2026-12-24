@@ -44,3 +44,5 @@
 - Authentication, permissions, audit logs, privacy controls, deployment, monitoring and backups.
 
 A phase is complete only when its features run, tests pass, docs are updated and limitations are stated.
+
+\n## Phase 2 checkpoint — metadata intake\n\nAn initial local metadata-only adapter is implemented. It registers filename, MIME type, byte size and browser-computed SHA-256, stores a source reference and completed metadata job, and rejects duplicate checksums within a project. File bytes are not uploaded or analyzed. Continue with a local processing worker only after defining storage permissions, supported formats, size limits and retention controls.\n
