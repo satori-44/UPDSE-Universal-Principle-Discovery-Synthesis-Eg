@@ -68,3 +68,25 @@ def test_cross_project_source_link_is_rejected():
         "extraction_method": "manual", "confidence": 0.5
     })
     assert response.status_code == 422
+
+
+def test_local_file_metadata_job_and_duplicate_detection():
+    project = make_project()
+    payload = {
+        "file_name": "chapter-01.pdf", "media_type": "application/pdf", "byte_size": 12345,
+        "sha256": "a" * 64, "license_or_access_basis": "User-provided file; rights to be confirmed",
+        "rights_status": "to_be_verified"
+    }
+    response = client.post(f"/api/projects/{project['id']}/ingestion-jobs", json=payload)
+    assert response.status_code == 201
+    assert response.json()["status"] == "completed"
+    assert "not uploaded" in response.json()["message"]
+    duplicate = client.post(f"/api/projects/{project['id']}/ingestion-jobs", json=payload)
+    assert duplicate.status_code == 409
+    assert len(client.get(f"/api/projects/{project['id']}/ingestion-jobs").json()) == 1
+
+
+def test_adapter_registry_marks_remote_tools_disabled():
+    adapters = client.get("/api/adapters").json()
+    assert next(a for a in adapters if a["id"] == "local-file-metadata")["status"] == "available"
+    assert next(a for a in adapters if a["id"] == "remote-search")["status"] == "disabled"
