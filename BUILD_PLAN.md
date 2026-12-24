@@ -13,14 +13,18 @@
 - [x] Evidence links: supports, contradicts or contextualizes.
 - [x] Project-level integrity checks.
 - [x] Dashboard forms and record views.
-- [x] Backend tests: 4 passed locally.
-- [x] Frontend production build verified in GitHub Actions.\n- [ ] Docker end-to-end validation.
+- [x] Backend lint and six API tests verified in GitHub Actions CI run #49.
+- [x] Frontend production build verified in GitHub Actions CI run #49.
+- [ ] Docker end-to-end validation.
 
 ## Phase 2 — Ingestion foundation
-- Typed adapter contracts and capability registry.
-- Local-file metadata import and checksum-based duplicate detection.
-- Ingestion job lifecycle, progress, logs, retries and provenance.
-- Dashboard adapter health and ingestion monitor.
+- [x] Initial local-file metadata-only intake: filename, MIME type, byte size and browser-computed SHA-256 registration.
+- [x] Duplicate checksum detection within a project.
+- [x] Source reference and completed metadata-job record.
+- [ ] Typed adapter contracts and capability registry.
+- [ ] Local content-processing worker with explicit storage permissions, supported formats, size limits and retention controls.
+- [ ] Ingestion job lifecycle with progress, logs, retries and provenance for actual processing.
+- [ ] Dashboard adapter health and ingestion monitor.
 - No external or paid integration without explicit approval.
 
 ## Phase 3 — Comparative analysis
@@ -45,4 +49,5 @@
 
 A phase is complete only when its features run, tests pass, docs are updated and limitations are stated.
 
-\n## Phase 2 checkpoint — metadata intake\n\nAn initial local metadata-only adapter is implemented. It registers filename, MIME type, byte size and browser-computed SHA-256, stores a source reference and completed metadata job, and rejects duplicate checksums within a project. File bytes are not uploaded or analyzed. Continue with a local processing worker only after defining storage permissions, supported formats, size limits and retention controls.\n
+## Phase 2 checkpoint — metadata intake
+An initial local metadata-only adapter is implemented. It registers filename, MIME type, byte size and browser-computed SHA-256, stores a source reference and completed metadata job, and rejects duplicate checksums within a project. File bytes are not uploaded or analyzed. The next step is a local processing worker, but only after defining storage permissions, supported formats, size limits and retention controls.
