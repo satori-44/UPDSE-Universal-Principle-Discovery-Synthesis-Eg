@@ -47,6 +47,16 @@ export default function App() {
       setSources(s);setObservations(o);setPrinciples(p);setEvidence(e)}
   }
   useEffect(()=>{refresh().catch(e=>setError(String(e)))},[])
+  useEffect(()=>{
+    if(!projectId)return
+    Promise.all([
+      fetch(`/api/projects/${projectId}/sources`).then(r=>r.json()),
+      fetch(`/api/projects/${projectId}/observations`).then(r=>r.json()),
+      fetch(`/api/principles?project_id=${projectId}`).then(r=>r.json()),
+      fetch(`/api/projects/${projectId}/evidence`).then(r=>r.json())
+    ]).then(([s,o,p,e])=>{setSources(s);setObservations(o);setPrinciples(p);setEvidence(e)})
+      .catch(e=>setError(String(e)))
+  },[projectId])
   async function submit(path:string,body:unknown) {
     setError('')
     const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -63,7 +73,7 @@ export default function App() {
       <section className="intro"><div><small>UNIVERSAL PRINCIPLE DISCOVERY & SYNTHESIS ENGINE</small><h1>Discover what makes things work.</h1><p>Study evidence. Derive principles. Test them. Invent beyond the baseline.</p></div><div className="orb"><BrainCircuit size={58}/></div></section>
       {error&&<div className="error">{error}</div>}
       <section className="stats"><div><Database/><small>Projects</small><b>{dashboard?.projects.length??0}</b></div><div><BookOpen/><small>Sources</small><b>{dashboard?.sources_count??0}</b></div><div><Activity/><small>Observations</small><b>{dashboard?.observations_count??0}</b></div><div><Lightbulb/><small>Principles</small><b>{dashboard?.principles_count??0}</b></div><div><FlaskConical/><small>Experiments</small><b>{dashboard?.experiments_count??0}</b></div></section>
-      <section className="panel"><div className="section-head"><div><h2>Research projects</h2><p>Create a project around a phenomenon you want to understand.</p></div></div><form className="form-grid" onSubmit={createProject}><input required minLength={3} placeholder="Project title" value={projectTitle} onChange={e=>setProjectTitle(e.target.value)}/><input required placeholder="Domain" value={domain} onChange={e=>setDomain(e.target.value)}/><textarea required minLength={10} placeholder="Research question and objective" value={objective} onChange={e=>setObjective(e.target.value)}/><button>Create project <Plus size={15}/></button></form><div className="project-list">{dashboard?.projects.map(p=><button className={p.id===projectId?'project selected':'project'} key={p.id} onClick={()=>{setProjectId(p.id);refresh().catch(e=>setError(String(e)))}}><b>{p.title}</b><small>{p.domain} · {p.status}</small></button>)}</div></section>
+      <section className="panel"><div className="section-head"><div><h2>Research projects</h2><p>Create a project around a phenomenon you want to understand.</p></div></div><form className="form-grid" onSubmit={createProject}><input required minLength={3} placeholder="Project title" value={projectTitle} onChange={e=>setProjectTitle(e.target.value)}/><input required placeholder="Domain" value={domain} onChange={e=>setDomain(e.target.value)}/><textarea required minLength={10} placeholder="Research question and objective" value={objective} onChange={e=>setObjective(e.target.value)}/><button>Create project <Plus size={15}/></button></form><div className="project-list">{dashboard?.projects.map(p=><button className={p.id===projectId?'project selected':'project'} key={p.id} onClick={()=>setProjectId(p.id)}><b>{p.title}</b><small>{p.domain} · {p.status}</small></button>)}</div></section>
       {project&&<><div className="selected-project"><b>{project.title}</b><span>{project.domain}</span><p>{project.objective}</p></div>
       <section className="grid">
         <div className="panel"><h2>1. Source registry</h2><p>Register source references and rights information.</p><form onSubmit={async e=>{e.preventDefault();try{await submit(`/api/projects/${projectId}/sources`,{title:sourceTitle,source_type:'web',url:sourceUrl||null,license_or_access_basis:sourceBasis,rights_status:'to_be_verified'});setSourceTitle('');setSourceUrl('')}catch(e){setError(String(e))}}}><input required placeholder="Source title" value={sourceTitle} onChange={e=>setSourceTitle(e.target.value)}/><input placeholder="Source URL (optional)" value={sourceUrl} onChange={e=>setSourceUrl(e.target.value)}/><input required value={sourceBasis} onChange={e=>setSourceBasis(e.target.value)}/><button>Add source</button></form><div className="records">{sources.map(s=><article key={s.id}><b>{s.title}</b><small>{s.source_type} · rights {s.rights_status}</small>{s.url&&<a href={s.url} target="_blank" rel="noreferrer">Open source ↗</a>}</article>)}{!sources.length&&<small>No sources yet.</small>}</div></div>
