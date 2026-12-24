@@ -1,37 +1,33 @@
 # UPDSE Architecture
 
-## System boundaries
-
-UPDSE separates source evidence, extracted observations, candidate explanations, validated principles, and synthesized methods. Each layer has stable identifiers and provenance links.
+UPDSE separates source evidence, extracted observations, candidate explanations, validated principles and synthesized methods. Each record has a stable identifier and provenance links.
 
 ## Core entities
 
-- **ResearchProject**: domain, question, objectives, constraints, status.
-- **SourceRecord**: source metadata, modality, rights status, provenance, access timestamp.
-- **Artifact**: a permitted representation or derived feature set associated with a source.
-- **Observation**: a traceable statement about an artifact, with method and confidence.
-- **Pattern**: a repeated relationship across observations, including exceptions.
-- **PrincipleCandidate**: proposed general mechanism, scope, predictions, and falsifiers.
-- **EvidenceRecord**: supporting or contradicting evidence, method, and source links.
-- **Experiment**: protocol, variables, controls, dataset split, outcome, reproducibility data.
-- **ValidatedPrinciple**: a candidate that passed predeclared validation criteria; always scope-bounded.
-- **Synthesis**: a new method or design generated from one or more principles.
-- **Evaluation**: comparison against baselines using predefined metrics.
+- ResearchProject: domain, question, objectives, constraints and status.
+- SourceRecord: metadata, modality, rights/access status and provenance.
+- Observation: traceable statement about a source, extraction method and confidence.
+- PrincipleCandidate: proposed mechanism, scope, predictions, assumptions and falsifiers.
+- EvidenceRecord: supporting, contradicting or contextual evidence.
+- Experiment: protocol, variables, controls, data split, outcome and reproducibility record.
+- ValidatedPrinciple: candidate that passed predeclared validation criteria within an explicit scope.
+- Synthesis: new method generated from one or more supported principles.
+- Evaluation: comparison against baselines using predefined metrics.
 
 ## Research pipeline
 
-Scope → Discover → Acquire → Extract → Compare → Induce → Model → Validate → Synthesize → Review.
+Objective → Discovery → Deconstruction → Fundamental Investigation → Pattern Analysis → Principle Discovery → Experiment → Synthesis → Performance Evaluation → Meta-learning.
 
-Stages are independently executable, observable, retryable, and replaceable. A stage must expose inputs, outputs, configuration, provenance, status, logs, and errors.
+Stages must expose inputs, outputs, configuration, provenance, status, logs and errors. They should be independently executable and replaceable.
 
 ## Evidence discipline
 
-A claim must identify whether it is an observation, interpretation, hypothesis, or validated result. Confidence is calibrated and accompanied by uncertainty. Validation should include held-out data, counterexamples, alternative explanations, and prospective tests when feasible.
+A claim must be labeled observation, interpretation, hypothesis or validated result. Confidence must include uncertainty. Validation should include held-out data, counterexamples, alternative explanations and prospective tests where feasible.
 
-## Modular tool layer
+## Tool adapters
 
-Adapters expose capability contracts rather than binding the core engine to a specific vendor. Planned categories include search and bibliographic discovery, document parsing, speech-to-text, video analysis, audio feature extraction, computer vision, code analysis, embeddings, graph analytics, statistical modeling, causal inference, experiment orchestration, and visualization.
+Adapters provide capability contracts for discovery, documents, audio, video, code, embeddings, graph analysis, statistics, causal inference, simulation, synthesis and evaluation. The core must not depend on one vendor.
 
 ## Human-centered constraints
 
-Research involving people requires purpose limitation, data minimization, consent where applicable, privacy protection, and transparent use. The engine must not treat attention capture or behavioral manipulation as an unconstrained optimization target.
+Research involving people requires purpose limitation, data minimization, consent where applicable, privacy and transparent use. Human attention is not an unconstrained optimization target. Preserve agency and wellbeing.
