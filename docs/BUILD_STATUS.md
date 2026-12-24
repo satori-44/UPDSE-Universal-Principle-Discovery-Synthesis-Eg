@@ -23,3 +23,13 @@ Agent orchestration, automated web/media ingestion, multimodal feature extractio
 
 ## Next milestone
 Phase 2: local-file metadata ingestion, typed source adapter contracts, background job tracking and adapter health dashboard. Keep remote services disabled by default.
+
+
+## Phase 2 — Ingestion foundation (initial metadata-only slice)
+- [x] Adapter registry endpoint exposes local metadata adapter and explicitly disabled remote providers.
+- [x] Browser-side SHA-256 metadata registration and duplicate detection.
+- [x] Ingestion job records with status, progress, source link, checksum and privacy message.
+- [x] File bytes stay in browser; this slice registers metadata only and does not process file contents.
+- [x] Backend tests: 6 passed locally.
+- [ ] Frontend production build and Docker end-to-end validation remain pending.
+- [ ] Local document/audio/video processing is not implemented.
