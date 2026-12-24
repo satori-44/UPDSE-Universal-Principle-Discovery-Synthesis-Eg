@@ -2,7 +2,7 @@ import json
 import os
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
@@ -129,7 +129,7 @@ def list_projects():
 
 @app.post("/api/projects", status_code=201)
 def create_project(payload: ResearchProjectCreate):
-    project_id, created = str(uuid4()), datetime.now(timezone.utc).isoformat()
+    project_id, created = str(uuid4()), datetime.now(UTC).isoformat()
     data = payload.model_dump()
     with db() as conn:
         conn.execute("INSERT INTO projects VALUES (?,?,?,?,?,?,?,?)",
@@ -223,7 +223,7 @@ def create_principle(project_id: str, payload: PrincipleCreate):
                       json.dumps(data["counterexamples"]), json.dumps(data["evidence_ids"]),
                       data["falsification_plan"], data["confidence"], data["status"].value, created))
     return {"id": principle_id, "project_id": project_id,
-            **{**data, "status": data["status"].value}, "created_at": created}
+            **data, "status": data["status"].value, "created_at": created}
 
 
 @app.post("/api/projects/{project_id}/principles/{principle_id}/evidence", status_code=201)
