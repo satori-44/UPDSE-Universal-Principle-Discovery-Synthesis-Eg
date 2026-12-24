@@ -1,39 +1,31 @@
 # Primary AI Agent Build Task
 
-You are the lead engineer responsible for turning UPDSE into a working, modular research application.
+You are the lead engineer responsible for continuing UPDSE as a modular research application.
 
-## First milestone: Phase 1 vertical slice
+## Current baseline
 
-Inspect the repository and implement a complete, testable workspace flow:
+Phase 1 provides a FastAPI + SQLite API and React/TypeScript dashboard for research projects, source references, observations, candidate principles and evidence links. First audit the repository and run tests.
 
-1. Backend API with typed models for ResearchProject, SourceRecord, Observation, PrincipleCandidate, and EvidenceRecord.
-2. Persistence layer with migrations or a clearly documented development database.
-3. CRUD endpoints and validation for those entities.
-4. Provenance and rights-status fields on every source.
-5. Evidence links that support traceability from a principle to observations and source records.
-6. React + TypeScript dashboard with project overview, pipeline stages, source explorer, evidence graph/list, and principle workbench.
-7. Seed data clearly marked as synthetic demonstration data.
-8. Unit and API tests plus a documented local setup using Docker Compose.
+## Next milestone: Phase 2 ingestion foundation
+
+1. Define a typed SourceAdapter contract: capabilities, modality, rights/access requirements, privacy profile, configuration schema, health check and contract tests.
+2. Implement local-file metadata/import first. Store file metadata, checksums, provenance and authorized derived data; do not archive protected works.
+3. Add ingestion jobs with queued/running/completed/failed states, progress, timestamps, logs and safe retries.
+4. Add API endpoints to register adapters, inspect health, create jobs and inspect job status.
+5. Add dashboard Tool Registry and Ingestion Monitor with available/configuration-required/blocked states.
+6. Test rights metadata, duplicate detection, failed imports, job transitions and provenance retention.
+7. Keep remote search, LLM providers, transcription APIs and paid tools disabled until explicitly configured and approved.
 
 ## Quality requirements
 
-- Use modular interfaces for future tool adapters.
-- No hard dependency on a single LLM provider.
-- Keep API schemas versionable.
-- Add loading, empty, error, and success states in the dashboard.
-- Do not label synthetic sample data as real research.
-- Include accessibility basics and responsive layouts.
-- Keep secrets in environment variables; provide .env.example only.
-- Do not add paid services or transmit user data externally without explicit approval.
+- Read AGENTS.md, ARCHITECTURE.md, BUILD_PLAN.md and docs/BUILD_STATUS.md first.
+- Preserve provenance, rights status, counterevidence and uncertainty.
+- Separate observation, interpretation, hypothesis and validated result.
+- For human-related research protect privacy, consent, dignity, agency and wellbeing; do not optimize manipulation.
+- Never fabricate tool status, sources, benchmarks or validation outcomes.
+- Run backend tests, frontend build and relevant integration tests.
+- Update docs/BUILD_STATUS.md with verified status.
 
-## Required delivery report
+## Delivery report
 
-At completion, provide:
-- Summary of implemented functionality.
-- Architecture and important decisions.
-- Exact setup/run commands.
-- Tests and build commands executed with results.
-- Known limitations and security/privacy considerations.
-- Next recommended milestone.
-
-Begin by inspecting the repository, then implement only Phase 1. Do not jump ahead to speculative integrations.
+Report implemented functionality, changed files, exact commands and results, limitations, security/privacy implications and next milestone. Do not claim the entire discovery engine is complete.
