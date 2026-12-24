@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from updse_api.main import app
 
 client = TestClient(app)
