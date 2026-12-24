@@ -9,7 +9,7 @@ from uuid import uuid4
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from .models import EvidenceCreate, ObservationCreate, PrincipleCreate, ResearchProjectCreate, SourceCreate
+from .models import EvidenceCreate, LocalFileMetadataCreate, ObservationCreate, PrincipleCreate, ResearchProjectCreate, SourceCreate
 from .sample_data import STAGES
 
 DB_PATH = Path(os.getenv("UPDSE_DB_PATH", "data/updse.db"))
@@ -70,6 +70,15 @@ def initialize():
         CREATE INDEX IF NOT EXISTS idx_sources_project ON sources(project_id);
         CREATE INDEX IF NOT EXISTS idx_observations_project ON observations(project_id);
         CREATE INDEX IF NOT EXISTS idx_principles_project ON principles(project_id);
+        CREATE TABLE IF NOT EXISTS ingestion_jobs (
+          id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+          source_id TEXT NOT NULL REFERENCES sources(id) ON DELETE CASCADE,
+          adapter_id TEXT NOT NULL, file_name TEXT NOT NULL, media_type TEXT NOT NULL,
+          byte_size INTEGER NOT NULL, sha256 TEXT NOT NULL, status TEXT NOT NULL,
+          progress INTEGER NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL, UNIQUE(project_id, sha256)
+        );
+        CREATE INDEX IF NOT EXISTS idx_ingestion_jobs_project ON ingestion_jobs(project_id);
         """)
 
 
@@ -242,3 +251,60 @@ def list_evidence(project_id: str):
     with db() as conn:
         return [row_dict(r) for r in conn.execute(
             "SELECT * FROM evidence WHERE project_id=? ORDER BY created_at DESC", (project_id,))]
+
+
+
+@app.get("/api/adapters")
+def list_adapters():
+    return [
+        {"id": "local-file-metadata", "name": "Local File Metadata Adapter", "version": "0.1.0",
+         "modalities": ["text", "audio", "video", "image", "document", "code", "other"],
+         "execution": "browser-metadata-only", "status": "available",
+         "privacy": "File bytes stay in the browser; only name, MIME type, size and SHA-256 are sent to the local API.",
+         "capabilities": ["metadata registration", "SHA-256 duplicate detection"]},
+        {"id": "remote-search", "name": "Remote Search Adapters", "version": None,
+         "modalities": ["web", "scholarly"], "execution": "remote", "status": "disabled",
+         "privacy": "Not configured. No external search calls are made."},
+        {"id": "llm-providers", "name": "LLM Providers", "version": None,
+         "modalities": ["text", "multimodal"], "execution": "remote-or-local", "status": "not_configured",
+         "privacy": "No model provider is connected."},
+    ]
+
+
+@app.post("/api/projects/{project_id}/ingestion-jobs", status_code=201)
+def create_ingestion_job(project_id: str, payload: LocalFileMetadataCreate):
+    require_project(project_id)
+    data = payload.model_dump()
+    now = datetime.now(timezone.utc).isoformat()
+    job_id, source_id = str(uuid4()), str(uuid4())
+    with db() as conn:
+        duplicate = conn.execute(
+            "SELECT id FROM ingestion_jobs WHERE project_id=? AND sha256=?",
+            (project_id, data["sha256"].lower()),
+        ).fetchone()
+        if duplicate:
+            raise HTTPException(409, "This file has already been registered in this project")
+        conn.execute(
+            "INSERT INTO sources VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (source_id, project_id, data["file_name"], "local_file_metadata", None, None, None,
+             data["license_or_access_basis"], data["rights_status"],
+             "Metadata only; file bytes were not uploaded to the API.", now),
+        )
+        conn.execute(
+            "INSERT INTO ingestion_jobs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (job_id, project_id, source_id, "local-file-metadata", data["file_name"],
+             data["media_type"], data["byte_size"], data["sha256"].lower(), "completed", 100,
+             "Metadata registered locally. File content was not uploaded or processed.", now, now),
+        )
+    return {"id": job_id, "project_id": project_id, "source_id": source_id,
+            "adapter_id": "local-file-metadata", "status": "completed", "progress": 100,
+            "message": "Metadata registered locally. File content was not uploaded or processed.",
+            **data, "created_at": now, "updated_at": now}
+
+
+@app.get("/api/projects/{project_id}/ingestion-jobs")
+def list_ingestion_jobs(project_id: str):
+    require_project(project_id)
+    with db() as conn:
+        return [row_dict(r) for r in conn.execute(
+            "SELECT * FROM ingestion_jobs WHERE project_id=? ORDER BY created_at DESC", (project_id,))]
