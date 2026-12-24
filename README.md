@@ -6,7 +6,7 @@ UPDSE is a modular research system for discovering, testing, and synthesizing ge
 
 ## Current status
 
-**Phase 1 vertical slice and the initial Phase 2 metadata-intake slice are published:** FastAPI + SQLite backend and React dashboard workflows for projects, source references, observations, candidate principles and supporting/contradicting/contextual evidence. Four backend tests passed in the development environment. Frontend production build remains unverified because npm dependencies could not be installed in that environment. External AI agents, content processing, media analysis, experiments, causal discovery and synthesis benchmarking are not implemented. The Phase 2 adapter currently records file metadata only; it does not upload or analyze file contents.
+**Phase 1 vertical slice and the initial Phase 2 metadata-intake slice are published:** FastAPI + SQLite backend and React dashboard workflows for projects, source references, observations, candidate principles and supporting/contradicting/contextual evidence. GitHub Actions now passes backend lint, all six API tests, and the frontend production build. Docker end-to-end validation remains pending. External AI agents, content processing, media analysis, experiments, causal discovery and synthesis benchmarking are not implemented. The Phase 2 adapter currently records file metadata only; it does not upload or analyze file contents.
 
 ## Ten-stage research lifecycle
 
