@@ -1,21 +1,17 @@
 # Principle Record Schema
 
-A principle record should include:
+A principle is a scoped explanatory claim, not a universal-truth label.
 
-- id
-- title
-- concise_statement
-- domain and subdomains
-- mechanism
-- scope_conditions
-- predicted_outcomes
-- falsification_conditions
-- supporting_evidence_ids
-- contradicting_evidence_ids
+Required fields:
+- id, title, statement, domain and subdomains
+- mechanism: proposed explanatory process
+- scope: contexts/populations/tasks where the claim may apply
+- assumptions, boundary_conditions and counterexamples
+- predictions and falsification_plan
+- supporting_evidence_ids, contradicting_evidence_ids and contextual_evidence_ids
 - alternative_explanations
-- validation_methods
-- validation_status: candidate | under_review | validated_within_scope | rejected
-- confidence and uncertainty
-- provenance and revision history
+- validation_status: proposed | under_review | candidate | supported | replicated | bounded | rejected | superseded
+- confidence and explicit uncertainty notes
+- provenance, reviewer, timestamps and revision history
 
-A principle is not a universal law merely because it appears in multiple examples. It must survive appropriate counterexamples and validation, and its scope must remain explicit.
+Keep observation separate from interpretation and hypothesis. Preserve contradictory evidence and null results. Confidence is not replication. State scope and boundary conditions even when the long-term ambition is a general law.
