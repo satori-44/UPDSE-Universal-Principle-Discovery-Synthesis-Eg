@@ -1,15 +1,25 @@
 # Build Status
 
-## Repository foundation
-- [x] Initial project scope and ten-stage research lifecycle documented.
-- [x] Core entity boundaries and provenance principles documented.
-- [x] AI-agent build instructions and staged roadmap documented.
-- [ ] Backend implementation verified in this GitHub repository.
-- [ ] Dashboard implementation verified in this GitHub repository.
-- [ ] CI and automated tests verified in this GitHub repository.
+## Phase 0 — Foundation
+- [x] Ten-stage research lifecycle and architecture documented.
+- [x] Principle schema, tool registry and AI-agent instructions.
+- [x] GitHub Actions CI workflow.
 
-## Current truth
-This repository currently contains the project specification and build task. Treat integrations and runtime capabilities as planned until implemented and tested in this repository.
+## Phase 1 — Research workspace vertical slice
+- [x] Project create/list/read API.
+- [x] SQLite persistence for projects, sources, observations, principles and evidence.
+- [x] Source rights/access metadata and provenance.
+- [x] Source-linked observations.
+- [x] Candidate principles with mechanism, scope, confidence and falsification plan.
+- [x] Evidence relationships: supports, contradicts, contextualizes.
+- [x] Cross-project source/evidence checks.
+- [x] Dashboard forms and record lists.
+- [x] Backend tests: 4 passed locally.
+- [ ] Frontend production build: not verified; npm install did not complete in the development environment.
+- [ ] Docker end-to-end run: not verified.
 
-## Next
-Implement the Phase 1 vertical slice described in AGENT_TASK.md.
+## Not implemented
+Agent orchestration, automated web/media ingestion, multimodal feature extraction, causal modeling, experiment execution, synthesis benchmarking, authentication and production hardening.
+
+## Next milestone
+Phase 2: local-file metadata ingestion, typed source adapter contracts, background job tracking and adapter health dashboard. Keep remote services disabled by default.
