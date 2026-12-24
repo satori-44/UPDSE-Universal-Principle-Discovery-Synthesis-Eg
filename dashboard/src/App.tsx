@@ -44,13 +44,15 @@ export default function App() {
   async function refresh() {
     const d=await fetch('/api/dashboard').then(r=>{if(!r.ok)throw Error('API unavailable');return r.json()})
     setDashboard(d)
+    fetch('/api/adapters').then(r=>r.json()).then(setAdapters).catch(()=>setAdapters([]))
     const id=projectId||d.projects[0]?.id
     if(id){setProjectId(id);const [s,o,p,e]=await Promise.all([
       fetch(`/api/projects/${id}/sources`).then(r=>r.json()),
       fetch(`/api/projects/${id}/observations`).then(r=>r.json()),
       fetch(`/api/principles?project_id=${id}`).then(r=>r.json()),
-      fetch(`/api/projects/${id}/evidence`).then(r=>r.json())])
-      setSources(s);setObservations(o);setPrinciples(p);setEvidence(e)}
+      fetch(`/api/projects/${id}/evidence`).then(r=>r.json()),
+      fetch(`/api/projects/${id}/ingestion-jobs`).then(r=>r.json())])
+      setSources(s);setObservations(o);setPrinciples(p);setEvidence(e);setJobs(j)}
   }
   useEffect(()=>{refresh().catch(e=>setError(String(e)))},[])
   useEffect(()=>{
@@ -59,8 +61,9 @@ export default function App() {
       fetch(`/api/projects/${projectId}/sources`).then(r=>r.json()),
       fetch(`/api/projects/${projectId}/observations`).then(r=>r.json()),
       fetch(`/api/principles?project_id=${projectId}`).then(r=>r.json()),
-      fetch(`/api/projects/${projectId}/evidence`).then(r=>r.json())
-    ]).then(([s,o,p,e])=>{setSources(s);setObservations(o);setPrinciples(p);setEvidence(e)})
+      fetch(`/api/projects/${projectId}/evidence`).then(r=>r.json()),
+      fetch(`/api/projects/${projectId}/ingestion-jobs`).then(r=>r.json())
+    ]).then(([s,o,p,e,j])=>{setSources(s);setObservations(o);setPrinciples(p);setEvidence(e);setJobs(j)})
       .catch(e=>setError(String(e)))
   },[projectId])
   async function submit(path:string,body:unknown) {
