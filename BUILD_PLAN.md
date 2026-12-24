@@ -1,44 +1,46 @@
-# Build Plan
+# UPDSE Build Plan
 
 ## Phase 0 — Foundation
-- Repository conventions, typed schemas, configuration, logging, CI, and tests.
-- Document architecture, rights/provenance model, and agent workflow.
+- [x] Project scope, architecture, ten-stage lifecycle and agent instructions.
+- [x] Principle schema, tool registry plan and CI workflow.
 
 ## Phase 1 — Research workspace vertical slice
-- Create/list research projects.
-- Register source records with provenance and rights status.
-- Create observations linked to sources.
-- Create principle candidates linked to observations.
-- Record supporting and contradicting evidence.
-- Dashboard visualizes projects, pipeline status, and source-to-principle traceability.
+- [x] FastAPI project create/list/read endpoints.
+- [x] SQLite persistence for projects, sources, observations, principles and evidence.
+- [x] Source provenance and rights/access metadata.
+- [x] Source-linked observations.
+- [x] Candidate principles with mechanism, scope, confidence and falsification plan.
+- [x] Evidence links: supports, contradicts or contextualizes.
+- [x] Project-level integrity checks.
+- [x] Dashboard forms and record views.
+- [x] Backend tests: 4 passed locally.
+- [ ] Frontend production build and Docker end-to-end validation.
 
-## Phase 2 — Ingestion adapters
-- Add connectors for public web metadata, user-provided files, books/documents where authorized, audio, and video.
-- Add queueing, retries, deduplication, and extraction logs.
-- Store derived features separately from source assets.
+## Phase 2 — Ingestion foundation
+- Typed adapter contracts and capability registry.
+- Local-file metadata import and checksum-based duplicate detection.
+- Ingestion job lifecycle, progress, logs, retries and provenance.
+- Dashboard adapter health and ingestion monitor.
+- No external or paid integration without explicit approval.
 
 ## Phase 3 — Comparative analysis
-- Cross-source feature extraction and comparison.
-- Pattern discovery, clustering, graph relationships, and counterexample retrieval.
-- Human review and annotation.
+- Feature extraction, cross-source comparison, clustering and graph relationships.
+- Counterexample retrieval and human annotation.
 
 ## Phase 4 — Hypothesis and model workbench
-- Formalize candidate principles and predictions.
-- Add statistical, causal, and simulation tools.
-- Track competing explanations and falsification criteria.
+- Formalize candidate principles, predictions and falsification criteria.
+- Statistical, causal and simulation tools.
+- Competing explanations and uncertainty.
 
 ## Phase 5 — Validation
-- Held-out evaluation, replication, benchmark datasets, and prospective experiments.
+- Held-out evaluation, replication, benchmark datasets and prospective experiments.
 - Calibrated confidence and scope conditions.
-- Reproducible experiment records.
 
 ## Phase 6 — Synthesis and evaluation
-- Generate original methods from validated principles.
-- Compare against human-designed baselines with predeclared metrics.
-- Include safety, quality, and human-welfare constraints.
+- Generate original methods from supported principles.
+- Compare against baselines with predeclared metrics and human-welfare constraints.
 
 ## Phase 7 — Production hardening
-- Authentication, permissions, audit logs, privacy controls, deployment, monitoring, backups, and documentation.
+- Authentication, permissions, audit logs, privacy controls, deployment, monitoring and backups.
 
-## Definition of done
-A phase is complete only when its features run, tests pass, documentation is updated, and limitations are stated. A design document or mock dashboard is not an implemented capability.
+A phase is complete only when its features run, tests pass, docs are updated and limitations are stated.
