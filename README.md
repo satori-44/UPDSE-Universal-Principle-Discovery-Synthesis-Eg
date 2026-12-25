@@ -46,13 +46,22 @@ uvicorn updse_api.main:app --app-dir backend/src --reload --port 8000
 ```
 The API creates `data/updse.db` automatically. API docs: http://localhost:8000/docs.
 
-Dashboard:
+Dashboard development:
 ```bash
 cd dashboard
 npm install
 npm run dev
 ```
 Open http://localhost:5173. Vite proxies API requests to port 8000.
+
+Dashboard production build and local preview:
+```bash
+cd dashboard
+npm install
+npm run build
+npm run preview
+```
+The build runs TypeScript project checks (`tsc -b`) and then creates the Vite production bundle in `dashboard/dist/`. The current repository has no committed `dashboard/package-lock.json`, so use `npm install` (not `npm ci`) until a lockfile is intentionally added. Node.js 20 matches the dashboard CI environment. See [the Tool Ecosystem and AI-Agent Build Guide](docs/TOOL_ECOSYSTEM_AND_AGENT_BUILD_GUIDE.md) for Windows PowerShell commands, full verification steps, and the research-to-visual-explainer pipeline.
 
 Docker:
 ```bash
