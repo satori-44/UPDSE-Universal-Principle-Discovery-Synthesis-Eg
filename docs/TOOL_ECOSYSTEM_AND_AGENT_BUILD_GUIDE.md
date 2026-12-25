@@ -825,3 +825,255 @@ Use this template for every tool adoption decision:
 - Replaceable adapters before vendor lock-in.
 - Measured category-specific performance before declaring a tool “best”.
 - A green CI run means only that the tested checks passed; it does not mean the research engine is scientifically validated or production-ready.
+
+
+---
+
+## 13. Research-to-visual-explainer and personalized learning pipeline
+
+UPDSE should not stop at producing research reports. It should help a learner build an accurate mental model of difficult material. Add a **Research Explainer Studio** as a downstream presentation and learning layer. It consumes approved research artifacts; it must not become a second, untraceable source of facts.
+
+### 13.1 Intended outputs
+
+For each research topic, the studio should be able to create one or more of:
+
+1. **Visual abstract:** one-page overview of the question, mechanism, evidence and conclusion.
+2. **Concept map:** concepts, dependencies, competing explanations and cross-disciplinary connections.
+3. **Mechanism/causal diagram:** variables, direction of influence, assumptions, uncertainty and evidence links.
+4. **Step-by-step animated explainer:** a sequence that reveals a process or derivation in a comprehensible order.
+5. **Interactive model:** a manipulable graph, simulation, timeline, system diagram or 2D/3D model.
+6. **Narrated lesson/video:** storyboard, voiceover, visuals, captions and references.
+7. **Learning reinforcement:** retrieval questions, worked examples, misconceptions, flashcards and a mastery check.
+
+The learner-facing explanation should use plain language first, then progressively reveal technical terminology, equations, evidence and limitations. Offer both a short overview and a deeper layer. Do not remove important caveats merely to simplify the story.
+
+### 13.2 Starred-repository candidates for this layer
+
+These candidates were matched against the user's starred-repository export. They are **not yet approved or integrated**. Verify current code, release, license, model availability, hardware needs, privacy behavior and API stability before adoption.
+
+| Starred repository | Proposed role in UPDSE | Fit and boundary |
+|---|---|---|
+| [DeepTutor](https://github.com/HKUDS/DeepTutor) | Learner-facing tutor and study workspace | Strongest candidate for personalized explanations, mastery paths, notes, practice and knowledge-base learning. Study its UX and integration boundaries before embedding it; it is not the UPDSE evidence database. |
+| [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG) | Editable vector explainer and animated visual generation | High-priority research candidate for visuals built from structured SVG/code, with animation, text and audio representations. Treat generated visuals as drafts; verify technical details and browser compatibility. |
+| [StoryCraft](https://github.com/Yuan-ManX/StoryCraft) | Research-to-narrative educational video production | Can organize media, generate storylines and shot scripts, compose voiceover/music/visuals and support post-editing. Adapt its cinematic workflow for teaching, not just entertainment. |
+| [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | Automated narrated micro-lessons and short explainers | Topic/script to voiceover, footage, subtitles, music and rendered short video. Useful for short lesson variants; inspect provider/API requirements and avoid automatically publishing research content. |
+| [OpenVid](https://github.com/CristianOlivera1/openvid) | Browser-based explainer assembly and post-production | Useful for timeline composition, screen capture, zooms, 3D effects, overlays, audio and export. More of an editing/rendering surface than a research reasoning engine. |
+| [Figures for Papers](https://github.com/ChenLiu-1996/figures4papers) | Static scientific figures and quantitative charts | Candidate reference/library for publication-quality plots and concept figures. Use when the explanation depends on accurate data visualization rather than decorative imagery. |
+| [Three.js Awesome Graphics Agent Skills](https://github.com/satori-44/Threejs-Awesome-Graphics-Agent-Skills) | Interactive 3D diagrams and spatial explanations | Candidate skill set for agents generating high-quality Three.js scenes. Use selectively for concepts that genuinely benefit from spatial or dynamic 3D representation. |
+| [SketchVLM](https://github.com/Brandon-Collins7/sketchvlm) | Annotated visual reasoning and guided image explanation | Research candidate for pointing, sketching and labeling visual evidence. Evaluate as an annotation aid, not as a source of factual validation. |
+| [rea-video](https://github.com/JuneYaooo/rea-video) | Analyze and deconstruct reference videos | Its shot-by-shot VIDEO.md style can help agents study visual structure and produce reproducible storyboards. Use only on videos the user is authorized to analyze. |
+| [Generative Media Skills](https://github.com/SamurAIGPT/Generative-Media-Skills) | Agent-accessible image, video and audio production skills | Schema-driven media-generation workflows. Review provider dependency, credentials, external data transfer and costs before any use. |
+| [Feynman](https://github.com/Companion-Inc/feynman) | Research preparation and source-grounded lesson input | Research agent with literature review, comparison, review and citation/provenance outputs. It prepares the research package; it is not itself the visual renderer. |
+| [OpenUI](https://github.com/satori-44/openui) and [Thesys OpenUI](https://github.com/thesysdev/openui) | Explore generated interactive UI presentation patterns | Potential inspiration for interactive learning interfaces. Confirm which repository/fork contains the desired capability before selecting either. |
+
+### 13.3 Recommended architecture: evidence first, presentation second
+
+Use this pipeline:
+
+```text
+Approved research project
+        |
+        v
+Evidence package
+  - question and scope
+  - source-linked observations
+  - candidate/validated principles
+  - equations, datasets and experiment results
+  - counterevidence and uncertainty
+        |
+        v
+Explainer brief
+  - learner's prior knowledge
+  - learning objective
+  - key mental model
+  - terms and prerequisites
+  - misconceptions to correct
+  - claims and their evidence IDs
+        |
+        v
+Storyboard / visual specification
+  - scene sequence
+  - diagram type and labels
+  - narration and captions
+  - interaction or animation rules
+  - citations and caveats per scene
+        |
+        v
+Renderer adapter
+  - SVG / charts
+  - interactive 2D / 3D
+  - narrated video
+  - lesson / quiz
+        |
+        v
+Review and learning evaluation
+  - factual and citation audit
+  - visual clarity and accessibility
+  - learner comprehension check
+  - revisions and versioned artifacts
+```
+
+The explainer brief must refer to immutable UPDSE evidence IDs. Every factual statement in narration, diagram labels, captions and quizzes must be traceable to an observation, validated finding or explicitly marked hypothesis. If a visual metaphor is used, label it as an analogy and state where it stops matching the underlying mechanism.
+
+### 13.4 Explainer planning contract
+
+Before rendering, agents must produce a structured brief containing:
+
+- Research project and source/evidence IDs.
+- Intended learner level and prerequisite knowledge.
+- One measurable learning objective.
+- Central question and one-sentence explanation.
+- Key concepts, definitions and dependencies.
+- Step-by-step mechanism or argument.
+- Equations/data that must remain exact.
+- Counterexamples, uncertainty and scope conditions.
+- Likely misconceptions and how the lesson addresses them.
+- Proposed output format and reason it fits the concept.
+- Scene-by-scene storyboard, narration and visual instructions.
+- Citation mapping from each scene/claim to evidence IDs.
+- Comprehension questions and answer key.
+- Tool, model, version, prompt/configuration and rendering provenance.
+
+### 13.5 Renderer selection rules
+
+Do not use a cinematic video generator for every concept. Choose the simplest medium that preserves the underlying idea:
+
+- Quantitative comparison → reproducible chart/figure.
+- Relationships and dependencies → concept map or graph.
+- Causal mechanism → directed diagram with assumptions and uncertainty.
+- Temporal process → timeline or animated sequence.
+- Spatial/physical mechanism → interactive 2D/3D scene.
+- Broad introduction or story-driven synthesis → narrated video.
+- Skill acquisition → worked example plus interactive practice and mastery check.
+
+Use deterministic code-based SVG/HTML/Canvas/Three.js for diagrams that need precise labels, units, equations and reproducibility. Generative image/video models may provide backgrounds or illustrative assets, but must not invent data, equations, labels or causal arrows.
+
+### 13.6 Initial benchmark and adoption sequence
+
+Do not install all starred candidates at once. Benchmark a small representative set:
+
+1. **Learning interface:** DeepTutor — test whether a learner can move from a source-backed explanation to notes, practice and mastery evaluation.
+2. **Vector/animated diagrams:** Qwen-SVG — test semantic correctness, label fidelity, editability, animation timing, accessibility and browser rendering.
+3. **Narrated video:** StoryCraft and MoneyPrinterTurbo — use the same approved research brief and compare factual fidelity, script quality, visual relevance, editability, render time and cost.
+4. **Post-production:** OpenVid — test whether a human/agent can refine generated scenes, callouts, zooms and captions without breaking evidence links.
+5. **Scientific figures:** Figures for Papers — compare reproducibility, legibility, data fidelity and export quality.
+6. **3D:** Three.js Agent Skills — use only for a spatial concept; measure load time, interaction clarity, accessibility and low-end device performance.
+
+Create a small gold-standard corpus of 10 varied topics (for example: one mathematical derivation, one causal mechanism, one scientific process, one software architecture, one historical timeline, one statistical result, one engineering system, one abstract concept, one contradictory evidence case and one 3D/spatial concept). Have a human reviewer score factual fidelity, pedagogical clarity, visual clarity, citation coverage, accessibility, editability, reproducibility, time and resource cost. Keep the same source package and learning objective across competing tools.
+
+### 13.7 Human learning evaluation
+
+A beautiful explainer is not proof of learning. Evaluate:
+
+- **Comprehension:** can the learner explain the concept in their own words?
+- **Transfer:** can they apply the principle to a new example?
+- **Discrimination:** can they identify when the principle does not apply?
+- **Recall:** can they retrieve the key mechanism later?
+- **Calibration:** can they distinguish established findings from hypotheses and uncertainty?
+
+Use short pre/post questions and delayed retrieval checks where appropriate. Record the question set, scoring rubric and results. Do not optimize solely for watch time, clicks or visual excitement.
+
+### 13.8 Initial implementation scope
+
+Add the Research Explainer Studio only after the evidence package and provenance contracts are stable. The first vertical slice should:
+
+1. Select an existing project and a set of approved evidence IDs.
+2. Generate and persist an editable explainer brief and storyboard.
+3. Produce one deterministic visual abstract and one concept map using local/browser-native rendering.
+4. Show source citations and uncertainty alongside the visual.
+5. Add a small comprehension check.
+6. Store versioned output artifacts and link them to the source evidence.
+7. Add renderer adapters later; do not make DeepTutor, Qwen-SVG, StoryCraft or a remote media API a mandatory runtime dependency.
+
+Acceptance requires that a reviewer can trace each factual claim back to evidence, revise the explanation without losing that mapping, and distinguish analogy, hypothesis and validated finding.
+
+---
+
+## 14. Frontend build, verification and delivery instructions
+
+The dashboard is a React + TypeScript + Vite application in `dashboard/`. Its current `package.json` exposes:
+
+- `npm run dev` — local development server.
+- `npm run build` — TypeScript project build (`tsc -b`) followed by the Vite production build.
+- `npm run preview` — serve the generated production bundle locally.
+
+The current repository does **not** contain `dashboard/package-lock.json`; therefore use `npm install` for the present checkout. Do not tell an agent to run `npm ci` unless a committed lockfile has first been added and is kept in sync.
+
+### 14.1 Requirements
+
+- Node.js 20.x (matches the current GitHub Actions dashboard job).
+- npm compatible with the installed Node.js release.
+- Python 3.11+ for the backend.
+- Git and a terminal.
+
+### 14.2 Windows PowerShell — dashboard
+
+From the repository root:
+
+```powershell
+Set-Location .\dashboard
+node --version
+npm --version
+npm install
+npm run build
+npm run preview
+```
+
+Vite prints the local preview URL. Stop the preview with Ctrl+C. For active development, use `npm run dev` instead; the configured Vite server listens on port 5173 and proxies `/api` requests to `http://localhost:8000`.
+
+### 14.3 macOS / Linux — dashboard
+
+From the repository root:
+
+```bash
+cd dashboard
+node --version
+npm --version
+npm install
+npm run build
+npm run preview
+```
+
+For development use `npm run dev`. The Vite server is configured for port 5173 and proxies `/api` to the backend at port 8000.
+
+### 14.4 Build output and verification
+
+- Production output: `dashboard/dist/`.
+- The `build` script runs TypeScript project checks with `tsc -b` before `vite build`; a successful command verifies both steps.
+- Check the generated output exists and contains the production assets after a successful build.
+- Test the preview against a running backend for API-dependent screens; a frontend bundle build alone does not prove backend integration or browser E2E behavior.
+- Do not edit generated `dist/` files manually. Fix source files and rebuild.
+- Do not add `--force`, disable TypeScript strictness, suppress errors or remove failing checks to make the build pass.
+
+### 14.5 Full repository checks
+
+From the repository root, with the backend virtual environment active:
+
+```bash
+ruff check backend/src backend/tests
+pytest backend/tests
+cd dashboard
+npm install
+npm run build
+```
+
+The current CI workflow uses Node.js 20, `npm install`, and `npm run build` in the dashboard working directory. Backend CI runs Ruff against `backend/src backend/tests` and pytest against `backend/tests`. Use these exact current CI paths when reporting results.
+
+### 14.6 Frontend change completion report
+
+For every frontend task, report:
+
+```text
+Frontend files changed:
+User-visible behavior changed:
+Accessibility and responsive checks:
+Commands executed:
+TypeScript build:
+Vite production build:
+Preview/browser checks:
+API integration checks:
+Known limitations:
+Screenshots or artifacts:
+```
+
+If browser automation is not configured or was not run, mark it **not run**. Never equate a successful TypeScript/Vite build with a successful end-to-end test.
